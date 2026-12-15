@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif 30 Soal: Konversi Panjang, Luas & Volume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS untuk merender notasi dan rumus matematika dengan rapi -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathSafe()"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER & STATUS SIMPAN OTOMATIS                                     -->
+    <!-- ===================================================================== -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-600 to-teal-600 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3 w-full md:w-auto">
+                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md text-2xl shadow-inner">🧠</div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-extrabold tracking-tight">Kuis Interaktif 30 Soal: Konversi Satuan</h1>
+                    <p class="text-xs text-blue-100">Panjang (1D), Luas (2D) & Volume (3D & Liter) • Soal Langsung & Soal Cerita</p>
+                </div>
+            </div>
+
+            <!-- Indikator Penyimpanan Otomatis & Status Koneksi -->
+            <div class="flex flex-wrap items-center justify-end gap-2 w-full md:w-auto text-xs">
+                <span id="conn-badge" class="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 px-3 py-1.5 rounded-full font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span id="conn-text">Online</span>
+                </span>
+                <span id="save-badge" class="inline-flex items-center gap-1.5 bg-black/25 border border-white/20 text-white px-3 py-1.5 rounded-full font-semibold">
+                    💾 <span id="save-status">Tersimpan otomatis</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Pemberitahuan Offline / Pemulihan Sesi -->
+    <div id="info-banner" class="hidden max-w-6xl w-full mx-auto px-4 pt-4">
+        <div id="info-banner-inner" class="rounded-2xl px-4 py-3 text-xs md:text-sm font-semibold flex items-center justify-between gap-3 border">
+            <span id="info-banner-text"></span>
+            <button onclick="dismissInfoBanner()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-black/10 hover:bg-black/20 transition">Tutup</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA                                                          -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 space-y-6">
+
+        <!-- Ringkasan Progres Atas -->
+        <section class="bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-4">
+            <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full">30 Soal Baru</span>
+                        <span class="bg-teal-100 text-teal-800 text-xs font-extrabold px-3 py-1 rounded-full">Panjang, Luas & Volume</span>
+                    </div>
+                </div>
+
+                <!-- Statistik Skor & Progres -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center shrink-0">
+                    <div class="bg-slate-900 text-white px-3.5 py-2.5 rounded-2xl">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Terjawab</div>
+                        <div class="text-base md:text-lg font-extrabold text-sky-300"><span id="stat-answered">0</span>/30</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 rounded-2xl">
+                        <div class="text-[10px] uppercase tracking-wider text-emerald-700 font-bold">Benar</div>
+                        <div class="text-base md:text-lg font-extrabold text-emerald-700" id="stat-correct">0</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 px-3.5 py-2.5 rounded-2xl">
+                        <div class="text-[10px] uppercase tracking-wider text-rose-700 font-bold">Salah</div>
+                        <div class="text-base md:text-lg font-extrabold text-rose-700" id="stat-wrong">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-bold text-slate-600">
+                    <span>Kemajuan Pengerjaan Kuis</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-600 via-blue-500 to-teal-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tata Letak Utama: Area Soal Kiri (8 kolom) + Panel Navigasi Kanan (4 kolom) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- =============================================================== -->
+            <!-- KOLOM KIRI: KARTU SOAL AKTIF                                    -->
+            <!-- =============================================================== -->
+            <section class="lg:col-span-8 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6 fade-in">
+                <!-- Metadata Soal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="q-number-badge" class="bg-indigo-600 text-white text-xs md:text-sm font-extrabold px-3.5 py-1.5 rounded-xl shadow-sm">
+                            Soal 1 dari 30
+                        </span>
+                        <span id="q-category-badge" class="bg-blue-100 text-blue-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                            Panjang (1D)
+                        </span>
+                        <span id="q-type-badge" class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">
+                            Soal Langsung
+                        </span>
+                    </div>
+                    <span id="q-status-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+                        Belum Dijawab
+                    </span>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <div class="space-y-3">
+                    <p id="q-prompt" class="text-base md:text-lg font-bold text-slate-900 leading-relaxed"></p>
+                </div>
+
+                <!-- Pilihan Jawaban A, B, C, D -->
+                <div id="q-options" class="space-y-3"></div>
+
+                <!-- Umpan Balik Langsung (Benar / Salah + Pembahasan) -->
+                <div id="q-feedback" class="hidden rounded-2xl p-4 md:p-5 border text-xs md:text-sm space-y-2 fade-in">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="q-feedback-title" class="font-extrabold text-sm md:text-base"></span>
+                        <span id="q-feedback-tag" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <p id="q-feedback-explanation" class="leading-relaxed"></p>
+                </div>
+
+                <!-- Tombol Navigasi Bawah Kartu Soal -->
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <button id="btn-prev" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none font-bold text-xs md:text-sm text-slate-700 transition">
+                        ← Soal Sebelumnya
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="openSummaryModal()" class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-extrabold text-xs md:text-sm transition">
+                            📊 Rekap & Hasil
+                        </button>
+                        <button id="btn-next" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none font-bold text-xs md:text-sm text-white shadow-sm transition">
+                            Soal Berikutnya →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- KOLOM KANAN: PANEL NAVIGASI NOMOR SOAL & FILTER                 -->
+            <!-- =============================================================== -->
+            <aside class="lg:col-span-4 bg-white rounded-3xl p-5 md:p-6 shadow-sm border border-slate-200 space-y-5 lg:sticky lg:top-24">
+                <div class="space-y-1 border-b border-slate-100 pb-3">
+                    <h3 class="font-extrabold text-slate-900 text-base">🧭 Navigasi 30 Soal</h3>
+                    <p class="text-xs text-slate-500">Klik nomor berapa saja untuk melompat ke soal tersebut.</p>
+                </div>
+
+                <!-- Filter Cepat -->
+                <div class="space-y-2">
+                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Filter Tampilan Nomor</label>
+                    <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
+                        <button id="filter-all" onclick="setFilter('all')" class="filter-btn py-2 px-2.5 rounded-xl bg-indigo-600 text-white transition">Semua (30)</button>
+                        <button id="filter-unanswered" onclick="setFilter('unanswered')" class="filter-btn py-2 px-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Belum Dijawab</button>
+                        <button id="filter-correct" onclick="setFilter('correct')" class="filter-btn py-2 px-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Benar</button>
+                        <button id="filter-wrong" onclick="setFilter('wrong')" class="filter-btn py-2 px-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Salah</button>
+                    </div>
+                </div>
+
+                <!-- Grid 30 Tombol Nomor -->
+                <div id="question-grid" class="grid grid-cols-6 gap-2 max-h-64 overflow-y-auto custom-scroll pr-1"></div>
+
+                <!-- Legenda Warna -->
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 grid grid-cols-2 gap-2 text-[11px] font-bold text-slate-700">
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-emerald-500 inline-block shrink-0"></span>
+                        <span>Benar</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-rose-500 inline-block shrink-0"></span>
+                        <span>Salah</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-white border-2 border-indigo-600 inline-block shrink-0"></span>
+                        <span>Soal Aktif</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-slate-200 inline-block shrink-0"></span>
+                        <span>Belum Dijawab</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Sesi -->
+                <div class="space-y-2 pt-1">
+                    <button onclick="jumpToNextUnanswered()" class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs transition shadow-sm">
+                        ⏭️ Lompat ke Soal Belum Dijawab
+                    </button>
+                    <button onclick="openSummaryModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
+                        📋 Lihat Rekap Nilai & Ringkasan
+                    </button>
+                    <button onclick="requestResetQuiz()" id="btn-reset" class="w-full py-2 px-4 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+                        🔄 Reset & Acak Ulang Kuis
+                    </button>
+                    <p id="reset-confirm-hint" class="hidden text-[11px] text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5 font-semibold">
+                        Klik <strong>Reset & Acak Ulang Kuis</strong> sekali lagi dalam 5 detik untuk menghapus semua jawaban tersimpan dan membuat susunan baru.
+                    </p>
+                </div>
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL REKAP NILAI & RINGKASAN JAWABAN                                 -->
+    <!-- ===================================================================== -->
+    <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-gradient-to-r from-indigo-700 to-teal-600 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-lg">📊 Rekap Hasil Kuis (30 Soal)</h3>
+                    <p class="text-xs text-blue-100">Ringkasan per kategori & status jawaban tersimpan</p>
+                </div>
+                <button onclick="closeSummaryModal()" class="bg-white/20 hover:bg-white/30 text-white font-extrabold w-8 h-8 rounded-xl flex items-center justify-center transition">✕</button>
+            </div>
+
+            <div id="summary-body" class="p-6 overflow-y-auto custom-scroll space-y-5 text-xs md:text-sm"></div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                <span class="text-xs text-slate-500 font-semibold">💾 Jawaban otomatis tersimpan di perangkat ini.</span>
+                <button onclick="closeSummaryModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs md:text-sm transition">
+                    Kembali Mengerjakan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-10 text-center text-xs text-slate-500">
+        <p>Kuis Interaktif 30 Soal Konversi Satuan (Panjang, Luas & Volume)</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: 30 SOAL BARU, ACAK SEIMBANG, NAVIGASI & AUTO-SAVE         -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * Kunci penyimpanan lokal agar jawaban tidak hilang saat reload atau putus jaringan.
+         */
+        const STORAGE_KEY = 'quiz_konversi_30_soal_v1';
+
+        /**
+         * Bank 30 Soal Baru (10 Panjang, 10 Luas, 10 Volume; campuran Soal Langsung & Soal Cerita).
+         * Semua soal dirancang berbeda dari contoh maupun latihan sebelumnya.
+         */
+        const QUESTION_BANK = [
+            // --- 10 SOAL KONVERSI PANJANG (1D) ---
+            {
+                id: 1,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Langsung',
+                prompt: 'Ubahlah satuan panjang berikut: $7,2\\text{ km} = \\dots\\text{ m}$',
+                hint: 'Dari km ke m turun 3 tangga panjang (tiap 1 tangga dikali 10).',
+                correct: '7.200 m',
+                distractors: ['720 m', '72.000 m', '0,72 m'],
+                explanation: 'Dari $\\text{km}$ ke $\\text{m}$ turun $3$ tangga ($\\text{hm} \\to \\text{dam} \\to \\text{m}$), sehingga dikali $1.000$: $7,2 \\times 1.000 = 7.200\\text{ m}$.'
+            },
+            {
+                id: 2,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Langsung',
+                prompt: 'Hasil dari $5.400\\text{ cm} + 15\\text{ dm}$ dalam satuan $\\text{m}$ adalah ...',
+                hint: 'Ubah masing-masing suku ke satuan meter (m) terlebih dahulu.',
+                correct: '55,5 m',
+                distractors: ['69 m', '54,15 m', '555 m'],
+                explanation: '$5.400\\text{ cm} \\div 100 = 54\\text{ m}$ dan $15\\text{ dm} \\div 10 = 1,5\\text{ m}$. Jumlahnya: $54 + 1,5 = 55,5\\text{ m}$.'
+            },
+            {
+                id: 3,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Langsung',
+                prompt: 'Ubahlah: $0,65\\text{ dam} = \\dots\\text{ mm}$',
+                hint: 'Dari dam ke mm turun 4 tangga panjang (m → dm → cm → mm).',
+                correct: '6.500 mm',
+                distractors: ['650 mm', '65.000 mm', '65 mm'],
+                explanation: 'Dari $\\text{dam}$ ke $\\text{mm}$ turun $4$ tangga panjang ($\\times 10.000$): $0,65 \\times 10.000 = 6.500\\text{ mm}$.'
+            },
+            {
+                id: 4,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Langsung',
+                prompt: 'Nilai yang setara dengan $9.250\\text{ m}$ dalam satuan $\\text{km}$ adalah ...',
+                hint: 'Dari m ke km naik 3 tangga panjang (dibagi 1.000).',
+                correct: '9,25 km',
+                distractors: ['92,5 km', '0,925 km', '925 km'],
+                explanation: 'Naik $3$ tangga panjang dari $\\text{m}$ ke $\\text{km}$ berarti dibagi $1.000$: $9.250 \\div 1.000 = 9,25\\text{ km}$.'
+            },
+            {
+                id: 5,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Langsung',
+                prompt: 'Hitunglah selisihnya: $3\\text{ hm} - 180\\text{ m} = \\dots\\text{ dam}$',
+                hint: 'Samakan kedua ukuran ke dekameter (dam) sebelum dikurangkan.',
+                correct: '12 dam',
+                distractors: ['177 dam', '282 dam', '120 dam'],
+                explanation: '$3\\text{ hm} = 30\\text{ dam}$ (turun $1$ tangga) dan $180\\text{ m} = 18\\text{ dam}$ (naik $1$ tangga). Selisihnya: $30 - 18 = 12\\text{ dam}$.'
+            },
+            {
+                id: 6,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Cerita',
+                prompt: 'Bima menggunting pita sepanjang $2,4\\text{ m}$ untuk menghias bingkai foto, lalu memotong lagi $85\\text{ cm}$ untuk simpul. Berapa sentimeter ($\\text{cm}$) total pita yang digunakan Bima?',
+                hint: 'Ubah 2,4 m menjadi sentimeter terlebih dahulu.',
+                correct: '325 cm',
+                distractors: ['109 cm', '2.485 cm', '3.250 cm'],
+                explanation: '$2,4\\text{ m} = 2,4 \\times 100\\text{ cm} = 240\\text{ cm}$. Total pita terpakai: $240\\text{ cm} + 85\\text{ cm} = 325\\text{ cm}$.'
+            },
+            {
+                id: 7,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Cerita',
+                prompt: 'Jalur sepeda wisata memiliki panjang $4,5\\text{ km}$. Seorang pesepeda sudah menempuh $2.750\\text{ m}$. Berapa meter ($\\text{m}$) lagi sisa jalur sepeda yang belum dilalui?',
+                hint: 'Konversikan 4,5 km ke meter lalu kurangi jarak yang sudah ditempuh.',
+                correct: '1.750 m',
+                distractors: ['2.745,5 m', '7.250 m', '175 m'],
+                explanation: '$4,5\\text{ km} = 4.500\\text{ m}$. Sisa jarak: $4.500\\text{ m} - 2.750\\text{ m} = 1.750\\text{ m}$.'
+            },
+            {
+                id: 8,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Cerita',
+                prompt: 'Sebuah papan kayu utuh panjangnya $3,6\\text{ m}$. Kayu itu dipotong menjadi $6$ bagian sama panjang. Berapa sentimeter ($\\text{cm}$) panjang tiap potongan kayu?',
+                hint: 'Ubah dulu 3,6 m ke cm, lalu bagi dengan 6.',
+                correct: '60 cm',
+                distractors: ['6 cm', '600 cm', '0,6 cm'],
+                explanation: '$3,6\\text{ m} = 360\\text{ cm}$. Panjang tiap potongan: $360\\text{ cm} \\div 6 = 60\\text{ cm}$.'
+            },
+            {
+                id: 9,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Cerita',
+                prompt: 'Ketinggian sebuah menara pengamat adalah $48\\text{ m}$. Di atasnya dipasang tiang antena setinggi $450\\text{ cm}$. Berapa meter ($\\text{m}$) tinggi seluruh bangunan dari tanah hingga ujung antena?',
+                hint: 'Ubah 450 cm menjadi meter (dibagi 100).',
+                correct: '52,5 m',
+                distractors: ['498 m', '93 m', '525 m'],
+                explanation: '$450\\text{ cm} = 450 \\div 100\\text{ m} = 4,5\\text{ m}$. Tinggi seluruhnya: $48\\text{ m} + 4,5\\text{ m} = 52,5\\text{ m}$.'
+            },
+            {
+                id: 10,
+                category: 'panjang',
+                categoryLabel: 'Panjang (1D)',
+                type: 'Soal Cerita',
+                prompt: 'Dina berjalan kaki sejauh $650\\text{ m}$ menuju halte, kemudian naik bus sejauh $8,35\\text{ km}$ menuju museum. Berapa kilometer ($\\text{km}$) total perjalanan Dina?',
+                hint: 'Ubah 650 m ke kilometer (dibagi 1.000) sebelum dijumlahkan.',
+                correct: '9 km',
+                distractors: ['658,35 km', '14,85 km', '90 km'],
+                explanation: '$650\\text{ m} = 0,65\\text{ km}$. Total perjalanan: $0,65\\text{ km} + 8,35\\text{ km} = 9\\text{ km}$.'
+            },
+
+            // --- 10 SOAL KONVERSI LUAS (2D) ---
+            {
+                id: 11,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Langsung',
+                prompt: 'Ubahlah satuan luas berikut: $3\\text{ dm}^2 = \\dots\\text{ cm}^2$',
+                hint: 'Pada satuan luas (pangkat 2), turun 1 tangga dikali 100.',
+                correct: '300 cm²',
+                distractors: ['30 cm²', '3.000 cm²', '0,03 cm²'],
+                explanation: 'Dari $\\text{dm}^2$ ke $\\text{cm}^2$ turun $1$ tangga luas ($\\times 100$): $3 \\times 100 = 300\\text{ cm}^2$.'
+            },
+            {
+                id: 12,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Langsung',
+                prompt: 'Hasil dari $25.000\\text{ cm}^2$ jika diubah ke $\\text{m}^2$ adalah ...',
+                hint: 'Dari cm² ke m² naik 2 tangga luas (tiap tangga dibagi 100, jadi dibagi 10.000).',
+                correct: '2,5 m²',
+                distractors: ['250 m²', '25 m²', '0,25 m²'],
+                explanation: 'Dari $\\text{cm}^2$ ke $\\text{m}^2$ naik $2$ tangga luas ($\\div 10.000$): $25.000 \\div 10.000 = 2,5\\text{ m}^2$.'
+            },
+            {
+                id: 13,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Langsung',
+                prompt: 'Hitunglah: $1,5\\text{ hm}^2 + 400\\text{ dam}^2 = \\dots\\text{ dam}^2$',
+                hint: 'Ingat bahwa 1 hm² = 100 dam² (turun 1 tangga luas).',
+                correct: '550 dam²',
+                distractors: ['401,5 dam²', '1.900 dam²', '190 dam²'],
+                explanation: '$1,5\\text{ hm}^2 = 1,5 \\times 100\\text{ dam}^2 = 150\\text{ dam}^2$. Jumlahnya: $150 + 400 = 550\\text{ dam}^2$.'
+            },
+            {
+                id: 14,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Langsung',
+                prompt: 'Ubahlah satuan luas berikut: $0,75\\text{ m}^2 = \\dots\\text{ mm}^2$',
+                hint: 'Dari m² ke mm² turun 3 tangga luas: 100 × 100 × 100 = 1.000.000.',
+                correct: '750.000 mm²',
+                distractors: ['75.000 mm²', '7.500 mm²', '7.500.000 mm²'],
+                explanation: 'Turun $3$ tangga luas dari $\\text{m}^2$ ke $\\text{mm}^2$ berarti dikali $1.000.000$: $0,75 \\times 1.000.000 = 750.000\\text{ mm}^2$.'
+            },
+            {
+                id: 15,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Langsung',
+                prompt: 'Nilai dari $12.000\\text{ dm}^2 - 45\\text{ m}^2$ dalam satuan $\\text{m}^2$ adalah ...',
+                hint: '1 m² = 100 dm², sehingga 12.000 dm² = 120 m².',
+                correct: '75 m²',
+                distractors: ['11.955 m²', '165 m²', '750 m²'],
+                explanation: '$12.000\\text{ dm}^2 \\div 100 = 120\\text{ m}^2$. Maka $120\\text{ m}^2 - 45\\text{ m}^2 = 75\\text{ m}^2$.'
+            },
+            {
+                id: 16,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Cerita',
+                prompt: 'Luas permukaan meja belajar adalah $6.400\\text{ cm}^2$. Di atasnya diletakkan taplak kain seluas $24\\text{ dm}^2$. Berapa $\\text{dm}^2$ luas meja yang tidak tertutup taplak?',
+                hint: 'Ubah 6.400 cm² ke dm² (naik 1 tangga luas → dibagi 100).',
+                correct: '40 dm²',
+                distractors: ['6.376 dm²', '88 dm²', '400 dm²'],
+                explanation: '$6.400\\text{ cm}^2 = 64\\text{ dm}^2$. Luas yang tidak tertutup: $64\\text{ dm}^2 - 24\\text{ dm}^2 = 40\\text{ dm}^2$.'
+            },
+            {
+                id: 17,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Cerita',
+                prompt: 'Sebuah halaman sekolah berbentuk persegi panjang memiliki luas $18\\text{ m}^2$. Halaman itu akan dipasangi ubin persegi berukuran masing-masing $30\\text{ cm} \\times 30\\text{ cm}$. Berapa luas $1$ ubin dalam $\\text{cm}^2$?',
+                hint: 'Hitung perkalian panjang sisi ubin dalam sentimeter.',
+                correct: '900 cm²',
+                distractors: ['120 cm²', '60 cm²', '9.000 cm²'],
+                explanation: 'Luas $1$ ubin persegi $= 30\\text{ cm} \\times 30\\text{ cm} = 900\\text{ cm}^2$.'
+            },
+            {
+                id: 18,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Cerita',
+                prompt: 'Keluarga Raka memiliki lahan seluas $0,4\\text{ hm}^2$ ($0,4\\text{ hektare}$). Sebagian lahan seluas $1.500\\text{ m}^2$ dijadikan kolam ikan. Berapa meter persegi ($\\text{m}^2$) sisa lahan yang ada?',
+                hint: '1 hm² = 10.000 m², jadi 0,4 hm² = 4.000 m².',
+                correct: '2.500 m²',
+                distractors: ['5.500 m²', '1.499,6 m²', '250 m²'],
+                explanation: '$0,4\\text{ hm}^2 = 0,4 \\times 10.000\\text{ m}^2 = 4.000\\text{ m}^2$. Sisa lahan: $4.000\\text{ m}^2 - 1.500\\text{ m}^2 = 2.500\\text{ m}^2$.'
+            },
+            {
+                id: 19,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Cerita',
+                prompt: 'Untuk mengecat dinding ruang tamu seluas $28\\text{ m}^2$, diperlukan cat sebanyak $2$ kaleng. Jika ada dinding tambahan seluas $14.000\\text{ cm}^2$, berapa $\\text{m}^2$ luas dinding tambahan tersebut?',
+                hint: 'Dari cm² ke m² naik 2 tangga luas (dibagi 10.000).',
+                correct: '1,4 m²',
+                distractors: ['140 m²', '14 m²', '0,14 m²'],
+                explanation: '$14.000\\text{ cm}^2 \\div 10.000 = 1,4\\text{ m}^2$.'
+            },
+            {
+                id: 20,
+                category: 'luas',
+                categoryLabel: 'Luas (2D)',
+                type: 'Soal Cerita',
+                prompt: 'Sebuah taman bunga terdiri atas dua bagian: taman mawar seluas $125\\text{ dam}^2$ dan taman melati seluas $0,75\\text{ hm}^2$. Berapa $\\text{dam}^2$ luas seluruh taman bunga tersebut?',
+                hint: 'Ubah 0,75 hm² menjadi dam² (turun 1 tangga luas → dikali 100).',
+                correct: '200 dam²',
+                distractors: ['125,75 dam²', '875 dam²', '20 dam²'],
+                explanation: '$0,75\\text{ hm}^2 = 0,75 \\times 100\\text{ dam}^2 = 75\\text{ dam}^2$. Total luas taman: $125\\text{ dam}^2 + 75\\text{ dam}^2 = 200\\text{ dam}^2$.'
+            },
+
+            // --- 10 SOAL KONVERSI VOLUME (3D & LITER) ---
+            {
+                id: 21,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Langsung',
+                prompt: 'Ubahlah satuan volume kubik berikut: $5\\text{ m}^3 = \\dots\\text{ dm}^3$',
+                hint: 'Pada satuan kubik (pangkat 3), turun 1 tangga dikali 1.000.',
+                correct: '5.000 dm³',
+                distractors: ['50 dm³', '500 dm³', '50.000 dm³'],
+                explanation: 'Dari $\\text{m}^3$ ke $\\text{dm}^3$ turun $1$ tangga kubik ($\\times 1.000$): $5 \\times 1.000 = 5.000\\text{ dm}^3$.'
+            },
+            {
+                id: 22,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Langsung',
+                prompt: 'Nilai dari $12.500\\text{ ml}$ jika diubah ke satuan $\\text{Liter}$ adalah ...',
+                hint: 'Pada tangga liter, dari ml ke Liter naik 3 tangga (dibagi 1.000).',
+                correct: '12,5 Liter',
+                distractors: ['125 Liter', '1,25 Liter', '12.500.000 Liter'],
+                explanation: 'Dari $\\text{ml}$ ke $\\text{Liter}$ naik $3$ tangga liter ($\\div 1.000$): $12.500 \\div 1.000 = 12,5\\text{ Liter}$.'
+            },
+            {
+                id: 23,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Langsung',
+                prompt: 'Hitunglah: $3,5\\text{ dm}^3 + 2.500\\text{ cm}^3 = \\dots\\text{ Liter}$',
+                hint: 'Ingat jembatan volume: 1 dm³ = 1 Liter dan 1.000 cm³ = 1 Liter.',
+                correct: '6 Liter',
+                distractors: ['2.503,5 Liter', '3.750 Liter', '60 Liter'],
+                explanation: '$3,5\\text{ dm}^3 = 3,5\\text{ Liter}$ dan $2.500\\text{ cm}^3 = 2.500\\text{ ml} = 2,5\\text{ Liter}$. Jumlahnya: $3,5 + 2,5 = 6\\text{ Liter}$.'
+            },
+            {
+                id: 24,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Langsung',
+                prompt: 'Ubahlah: $0,8\\text{ m}^3 = \\dots\\text{ Liter}$',
+                hint: 'Gunakan jembatan 1 m³ = 1.000 Liter.',
+                correct: '800 Liter',
+                distractors: ['80 Liter', '8.000 Liter', '0,08 Liter'],
+                explanation: 'Karena $1\\text{ m}^3 = 1.000\\text{ Liter}$, maka $0,8\\text{ m}^3 = 0,8 \\times 1.000\\text{ Liter} = 800\\text{ Liter}$.'
+            },
+            {
+                id: 25,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Langsung',
+                prompt: 'Hasil dari $4\\text{ kl} - 750\\text{ Liter}$ dalam satuan $\\text{Liter}$ adalah ...',
+                hint: '1 kl = 1.000 Liter (turun 3 tangga liter).',
+                correct: '3.250 Liter',
+                distractors: ['746 Liter', '4.750 Liter', '325 Liter'],
+                explanation: '$4\\text{ kl} = 4 \\times 1.000\\text{ Liter} = 4.000\\text{ Liter}$. Maka $4.000 - 750 = 3.250\\text{ Liter}$.'
+            },
+            {
+                id: 26,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Cerita',
+                prompt: 'Sebuah botol minum berkapasitas $1,5\\text{ Liter}$. Siska sudah meminum air dari botol tersebut sebanyak $600\\text{ ml}$. Berapa mililiter ($\\text{ml}$) sisa air di dalam botol Siska?',
+                hint: 'Ubah 1,5 Liter ke ml (turun 3 tangga liter → dikali 1.000).',
+                correct: '900 ml',
+                distractors: ['598,5 ml', '2.100 ml', '90 ml'],
+                explanation: '$1,5\\text{ Liter} = 1.500\\text{ ml}$. Sisa air: $1.500\\text{ ml} - 600\\text{ ml} = 900\\text{ ml}$.'
+            },
+            {
+                id: 27,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Cerita',
+                prompt: 'Sebuah bak penampungan berisi $2.400\\text{ Liter}$ air. Air tersebut dipompakan ke bak kedua sebanyak $1,2\\text{ m}^3$. Berapa Liter sisa air di bak pertama?',
+                hint: 'Ubah 1,2 m³ menjadi Liter terlebih dahulu (1 m³ = 1.000 Liter).',
+                correct: '1.200 Liter',
+                distractors: ['2.398,8 Liter', '3.600 Liter', '120 Liter'],
+                explanation: '$1,2\\text{ m}^3 = 1.200\\text{ Liter}$. Sisa air di bak pertama: $2.400\\text{ Liter} - 1.200\\text{ Liter} = 1.200\\text{ Liter}$.'
+            },
+            {
+                id: 28,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Cerita',
+                prompt: 'Pedagang es jeruk menyiapkan $4\\text{ Liter}$ air jeruk. Air jeruk itu dikemas ke dalam gelas takar kecil berukuran $200\\text{ ml}$ per gelas. Berapa gelas yang dapat terisi penuh?',
+                hint: 'Ubah 4 Liter ke ml (4.000 ml), lalu bagi dengan 200 ml.',
+                correct: '20 gelas',
+                distractors: ['50 gelas', '200 gelas', '8 gelas'],
+                explanation: '$4\\text{ Liter} = 4.000\\text{ ml}$. Banyak gelas: $4.000\\text{ ml} \\div 200\\text{ ml} = 20\\text{ gelas}$.'
+            },
+            {
+                id: 29,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Cerita',
+                prompt: 'Sebuah wadah berbentuk kubus memiliki volume $8.000\\text{ cm}^3$. Jika wadah tersebut diisi air penuh, berapa Liter air yang dapat ditampung?',
+                hint: '8.000 cm³ = 8.000 ml, lalu ubah ml ke Liter (dibagi 1.000).',
+                correct: '8 Liter',
+                distractors: ['80 Liter', '0,8 Liter', '8.000 Liter'],
+                explanation: '$8.000\\text{ cm}^3 = 8.000\\text{ ml} = 8.000 \\div 1.000\\text{ Liter} = 8\\text{ Liter}$.'
+            },
+            {
+                id: 30,
+                category: 'volume',
+                categoryLabel: 'Volume (3D & Liter)',
+                type: 'Soal Cerita',
+                prompt: 'Pagi hari sebuah tangki air berisi $650\\text{ Liter}$. Siang harinya ditambahkan air sebanyak $0,85\\text{ m}^3$. Berapa Liter volume air di dalam tangki sekarang?',
+                hint: 'Ubah 0,85 m³ ke Liter (850 Liter), lalu jumlahkan dengan 650 Liter.',
+                correct: '1.500 Liter',
+                distractors: ['650,85 Liter', '1.400 Liter', '200 Liter'],
+                explanation: '$0,85\\text{ m}^3 = 850\\text{ Liter}$. Volume sekarang: $650\\text{ Liter} + 850\\text{ Liter} = 1.500\\text{ Liter}$.'
+            }
+        ];
+
+        const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+        /**
+         * Membuat susunan kunci jawaban A, B, C, D yang acak, seimbang (masing-masing muncul
+         * 7–8 kali dari 30 soal), dan tidak berpola berulang A-B-C-D maupun beruntun panjang.
+         */
+        function generateBalancedAnswerSlots(count) {
+            const slots = [];
+            const basePerLetter = Math.floor(count / 4); // 7 untuk 30 soal
+            const remainder = count % 4; // 2 sisa untuk 30 soal
+
+            for (let i = 0; i < 4; i++) {
+                const reps = basePerLetter + (i < remainder ? 1 : 0);
+                for (let r = 0; r < reps; r++) {
+                    slots.push(i);
+                }
+            }
+
+            // Acak dengan syarat tidak berpola A-B-C-D berturut-turut dan tidak ada huruf sama > 2 kali beruntun
+            let valid = false;
+            let attempts = 0;
+            while (!valid && attempts < 500) {
+                attempts++;
+                for (let i = slots.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [slots[i], slots[j]] = [slots[j], slots[i]];
+                }
+
+                valid = true;
+                for (let i = 0; i < slots.length; i++) {
+                    // Cegah 3 huruf yang sama berurutan (misal A, A, A)
+                    if (i >= 2 && slots[i] === slots[i - 1] && slots[i] === slots[i - 2]) {
+                        valid = false;
+                        break;
+                    }
+                    // Cegah pola berurutan naik/turun 4 soal (misal 0,1,2,3 atau 3,2,1,0)
+                    if (i >= 3) {
+                        const d1 = slots[i - 2] - slots[i - 3];
+                        const d2 = slots[i - 1] - slots[i - 2];
+                        const d3 = slots[i] - slots[i - 1];
+                        if ((d1 === 1 && d2 === 1 && d3 === 1) || (d1 === -1 && d2 === -1 && d3 === -1)) {
+                            valid = false;
+                            break;
+                        }
+                    }
+                }
+            }
+            return slots;
+        }
+
+        /**
+         * Membangun daftar 30 soal lengkap dengan opsi teracak secara seimbang.
+         */
+        function buildQuizQuestions() {
+            const targetSlots = generateBalancedAnswerSlots(QUESTION_BANK.length);
+
+            return QUESTION_BANK.map((q, idx) => {
+                const targetIndex = targetSlots[idx];
+                const shuffledDistractors = [...q.distractors];
+                for (let i = shuffledDistractors.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffledDistractors[i], shuffledDistractors[j]] = [shuffledDistractors[j], shuffledDistractors[i]];
+                }
+
+                const orderedTexts = [];
+                let dPtr = 0;
+                for (let slot = 0; slot < 4; slot++) {
+                    if (slot === targetIndex) {
+                        orderedTexts.push(q.correct);
+                    } else {
+                        orderedTexts.push(shuffledDistractors[dPtr++]);
+                    }
+                }
+
+                const options = orderedTexts.map((text, sIdx) => ({
+                    letter: OPTION_LETTERS[sIdx],
+                    text,
+                    isCorrect: sIdx === targetIndex
+                }));
+
+                return {
+                    ...q,
+                    options,
+                    correctLetter: OPTION_LETTERS[targetIndex]
+                };
+            });
+        }
+
+        // State aplikasi
+        let state = {
+            currentIndex: 0,
+            filter: 'all',
+            answers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+            questions: []
+        };
+
+        let resetConfirmTimer = null;
+
+        /**
+         * Menyimpan progres ke localStorage secara aman.
+         */
+        function saveStateToStorage(reasonText = 'Tersimpan otomatis') {
+            try {
+                const payload = {
+                    currentIndex: state.currentIndex,
+                    filter: state.filter,
+                    answers: state.answers,
+                    questions: state.questions,
+                    updatedAt: Date.now()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                const now = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                const el = document.getElementById('save-status');
+                if (el) el.textContent = `${reasonText} (${now})`;
+            } catch (err) {
+                const el = document.getElementById('save-status');
+                if (el) el.textContent = 'Penyimpanan lokal terbatas';
+            }
+        }
+
+        /**
+         * Memuat progres tersimpan dari localStorage jika ada.
+         */
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (
+                    parsed &&
+                    Array.isArray(parsed.questions) &&
+                    parsed.questions.length === QUESTION_BANK.length &&
+                    parsed.answers &&
+                    typeof parsed.answers === 'object'
+                ) {
+                    state.questions = parsed.questions;
+                    state.answers = parsed.answers;
+                    state.currentIndex = typeof parsed.currentIndex === 'number'
+                        ? Math.min(Math.max(0, parsed.currentIndex), QUESTION_BANK.length - 1)
+                        : 0;
+                    state.filter = ['all', 'unanswered', 'correct', 'wrong'].includes(parsed.filter)
+                        ? parsed.filter
+                        : 'all';
+                    return true;
+                }
+            } catch (err) {
+                // Abaikan data rusak dan buat sesi baru
+            }
+            return false;
+        }
+
+        /**
+         * Memeriksa apakah jawaban pengguna pada soal tertentu benar.
+         */
+        function isAnswerCorrect(question, chosenLetter) {
+            if (!chosenLetter) return null;
+            const chosenOpt = question.options.find(o => o.letter === chosenLetter);
+            return chosenOpt ? Boolean(chosenOpt.isCorrect) : false;
+        }
+
+        /**
+         * Memperbarui statistik skor & progress bar.
+         */
+        function updateStats() {
+            let answered = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            state.questions.forEach(q => {
+                const chosen = state.answers[q.id];
+                if (chosen) {
+                    answered++;
+                    if (isAnswerCorrect(q, chosen)) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            const pct = Math.round((answered / state.questions.length) * 100);
+            document.getElementById('stat-answered').textContent = answered;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        /**
+         * Merender peta 30 nomor soal sesuai filter aktif.
+         */
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            const filteredIndices = state.questions
+                .map((q, idx) => ({ q, idx }))
+                .filter(({ q }) => {
+                    const chosen = state.answers[q.id];
+                    if (state.filter === 'unanswered') return !chosen;
+                    if (state.filter === 'correct') return chosen && isAnswerCorrect(q, chosen);
+                    if (state.filter === 'wrong') return chosen && !isAnswerCorrect(q, chosen);
+                    return true;
+                });
+
+            if (filteredIndices.length === 0) {
+                grid.innerHTML = `<div class="col-span-6 text-center py-4 text-xs text-slate-500 font-semibold bg-slate-50 rounded-xl border border-dashed border-slate-300">Tidak ada nomor soal pada filter ini.</div>`;
+                return;
+            }
+
+            filteredIndices.forEach(({ q, idx }) => {
+                const chosen = state.answers[q.id];
+                const isCurrent = idx === state.currentIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = q.id;
+                btn.title = `Soal ${q.id} - ${q.categoryLabel} (${q.type})`;
+
+                let classes = 'h-10 rounded-xl font-extrabold text-xs transition flex items-center justify-center ';
+
+                if (!chosen) {
+                    classes += 'bg-slate-100 text-slate-700 hover:bg-slate-200 ';
+                } else if (isAnswerCorrect(q, chosen)) {
+                    classes += 'bg-emerald-500 text-white hover:bg-emerald-600 ';
+                } else {
+                    classes += 'bg-rose-500 text-white hover:bg-rose-600 ';
+                }
+
+                if (isCurrent) {
+                    classes += 'ring-2 ring-indigo-600 ring-offset-2 scale-105';
+                }
+
+                btn.className = classes;
+                btn.onclick = () => goToQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        /**
+         * Merender soal aktif, opsi jawaban, serta umpan balik langsung bila sudah dijawab.
+         */
+        function renderCurrentQuestion() {
+            const q = state.questions[state.currentIndex];
+            const chosen = state.answers[q.id] || null;
+            const correctStatus = isAnswerCorrect(q, chosen);
+
+            document.getElementById('q-number-badge').textContent = `Soal ${q.id} dari ${state.questions.length}`;
+            document.getElementById('q-category-badge').textContent = q.categoryLabel;
+            document.getElementById('q-type-badge').textContent = q.type;
+            document.getElementById('q-prompt').textContent = q.prompt;
+
+            const statusPill = document.getElementById('q-status-pill');
+            if (!chosen) {
+                statusPill.textContent = 'Belum Dijawab';
+                statusPill.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600';
+            } else if (correctStatus) {
+                statusPill.textContent = '✓ Jawaban Benar';
+                statusPill.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+            } else {
+                statusPill.textContent = '✕ Jawaban Salah';
+                statusPill.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+            }
+
+            // Render opsi A, B, C, D
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                const isSelected = chosen === opt.letter;
+                let btnStyle = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ';
+                let badgeStyle = 'w-8 h-8 rounded-xl font-extrabold text-xs flex items-center justify-center shrink-0 ';
+                let iconText = '';
+
+                if (!chosen) {
+                    btnStyle += 'bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 text-slate-800';
+                    badgeStyle += 'bg-slate-100 text-slate-700';
+                } else if (opt.isCorrect) {
+                    btnStyle += 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                    badgeStyle += 'bg-emerald-600 text-white';
+                    iconText = '<span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-lg shrink-0">✓ Benar</span>';
+                } else if (isSelected && !opt.isCorrect) {
+                    btnStyle += 'bg-rose-50 border-rose-500 text-rose-950 font-bold';
+                    badgeStyle += 'bg-rose-600 text-white';
+                    iconText = '<span class="text-xs font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-lg shrink-0">✕ Pilihanmu</span>';
+                } else {
+                    btnStyle += 'bg-slate-50/70 border-slate-200 text-slate-500 opacity-80';
+                    badgeStyle += 'bg-slate-200 text-slate-600';
+                }
+
+                btn.className = btnStyle;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="${badgeStyle}">${opt.letter}</span>
+                        <span class="text-sm md:text-base leading-snug">${opt.text}</span>
+                    </div>
+                    ${iconText}
+                `;
+
+                btn.onclick = () => selectOption(opt.letter);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Render kotak umpan balik langsung bila sudah dijawab
+            const fbBox = document.getElementById('q-feedback');
+            const fbTitle = document.getElementById('q-feedback-title');
+            const fbTag = document.getElementById('q-feedback-tag');
+            const fbExp = document.getElementById('q-feedback-explanation');
+
+            if (chosen) {
+                fbBox.classList.remove('hidden');
+                if (correctStatus) {
+                    fbBox.className = 'rounded-2xl p-4 md:p-5 border bg-emerald-50/90 border-emerald-300 text-emerald-950 text-xs md:text-sm space-y-2 fade-in';
+                    fbTitle.textContent = '🎉 Benar! Perhitungan konversimu tepat.';
+                    fbTag.textContent = `Jawaban Tepat: ${q.correctLetter}`;
+                    fbTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900';
+                } else {
+                    fbBox.className = 'rounded-2xl p-4 md:p-5 border bg-rose-50/90 border-rose-300 text-rose-950 text-xs md:text-sm space-y-2 fade-in';
+                    fbTitle.textContent = `❌ Kurang tepat (kamu memilih ${chosen}). Jawaban yang benar adalah ${q.correctLetter}.`;
+                    fbTag.textContent = `Kunci: ${q.correctLetter}`;
+                    fbTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900';
+                }
+                fbExp.textContent = `Pembahasan: ${q.explanation}`;
+            } else {
+                fbBox.classList.add('hidden');
+            }
+
+            // Tombol prev/next
+            document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+            document.getElementById('btn-next').disabled = state.currentIndex === state.questions.length - 1;
+
+            renderQuestionGrid();
+            renderMathSafe(document.querySelector('main'));
+        }
+
+        /**
+         * Menangani pemilihan jawaban dan langsung menampilkan status benar/salah + menyimpan ke localStorage.
+         */
+        function selectOption(letter) {
+            const q = state.questions[state.currentIndex];
+            state.answers[q.id] = letter;
+            updateStats();
+            renderCurrentQuestion();
+            saveStateToStorage('Jawaban tersimpan');
+        }
+
+        /**
+         * Berpindah ke indeks soal tertentu.
+         */
+        function goToQuestion(index) {
+            if (index < 0 || index >= state.questions.length) return;
+            state.currentIndex = index;
+            renderCurrentQuestion();
+            saveStateToStorage('Posisi tersimpan');
+        }
+
+        /**
+         * Berpindah relatif (-1 atau +1).
+         */
+        function navigateQuestion(delta) {
+            goToQuestion(state.currentIndex + delta);
+        }
+
+        /**
+         * Melompat ke soal berikutnya yang belum dijawab.
+         */
+        function jumpToNextUnanswered() {
+            const total = state.questions.length;
+            for (let offset = 1; offset <= total; offset++) {
+                const candidate = (state.currentIndex + offset) % total;
+                if (!state.answers[state.questions[candidate].id]) {
+                    goToQuestion(candidate);
+                    return;
+                }
+            }
+            openSummaryModal();
+        }
+
+        /**
+         * Mengatur filter nomor soal di panel navigasi.
+         */
+        function setFilter(filterName) {
+            state.filter = filterName;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+            });
+            const active = document.getElementById(`filter-${filterName}`);
+            if (active) {
+                active.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                active.classList.add('bg-indigo-600', 'text-white');
+            }
+            renderQuestionGrid();
+            saveStateToStorage('Filter tersimpan');
+        }
+
+        /**
+         * Reset kuis dengan konfirmasi dua klik (tanpa alert/confirm bawaan browser).
+         */
+        function requestResetQuiz() {
+            const hint = document.getElementById('reset-confirm-hint');
+            if (!resetConfirmTimer) {
+                hint.classList.remove('hidden');
+                resetConfirmTimer = setTimeout(() => {
+                    hint.classList.add('hidden');
+                    resetConfirmTimer = null;
+                }, 5000);
+                return;
+            }
+
+            clearTimeout(resetConfirmTimer);
+            resetConfirmTimer = null;
+            hint.classList.add('hidden');
+
+            state = {
+                currentIndex: 0,
+                filter: 'all',
+                answers: {},
+                questions: buildQuizQuestions()
+            };
+            setFilter('all');
+            updateStats();
+            renderCurrentQuestion();
+            saveStateToStorage('Kuis baru diacak');
+            showInfoBanner('Kuis telah direset dan susunan opsi jawaban baru telah diacak secara seimbang.', 'info');
+        }
+
+        /**
+         * Menampilkan modal rekap hasil & rincian per kategori.
+         */
+        function openSummaryModal() {
+            const modal = document.getElementById('summary-modal');
+            const body = document.getElementById('summary-body');
+
+            const cats = [
+                { key: 'panjang', title: 'Panjang (1D)', badge: 'bg-blue-100 text-blue-800' },
+                { key: 'luas', title: 'Luas (2D)', badge: 'bg-emerald-100 text-emerald-800' },
+                { key: 'volume', title: 'Volume (3D & Liter)', badge: 'bg-amber-100 text-amber-900' }
+            ];
+
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+
+            const catCardsHtml = cats.map(c => {
+                const items = state.questions.filter(q => q.category === c.key);
+                let cCorrect = 0;
+                let cAnswered = 0;
+                items.forEach(q => {
+                    const ch = state.answers[q.id];
+                    if (ch) {
+                        cAnswered++;
+                        totalAnswered++;
+                        if (isAnswerCorrect(q, ch)) {
+                            cCorrect++;
+                            totalCorrect++;
+                        }
+                    }
+                });
+
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                        <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${c.badge}">${c.title}</span>
+                        <div class="text-xl font-extrabold text-slate-900">${cCorrect} / ${items.length} <span class="text-xs font-semibold text-slate-500">Benar</span></div>
+                        <div class="text-[11px] text-slate-600 font-semibold">Terjawab: ${cAnswered} dari ${items.length} soal</div>
+                    </div>
+                `;
+            }).join('');
+
+            const score100 = Math.round((totalCorrect / state.questions.length) * 100);
+
+            const listHtml = state.questions.map(q => {
+                const ch = state.answers[q.id];
+                let statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">Belum dijawab</span>`;
+                if (ch) {
+                    if (isAnswerCorrect(q, ch)) {
+                        statusBadge = `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">✓ Benar (${ch})</span>`;
+                    } else {
+                        statusBadge = `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800">✕ Salah (${ch} → Kunci ${q.correctLetter})</span>`;
+                    }
+                }
+
+                return `
+                    <button type="button" onclick="closeSummaryModal(); goToQuestion(${q.id - 1});" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white flex items-center justify-between gap-3 transition">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800 truncate">Soal ${q.id} • <span class="text-xs text-slate-500 font-semibold">${q.categoryLabel} (${q.type})</span></div>
+                        </div>
+                        ${statusBadge}
+                    </button>
+                `;
+            }).join('');
+
+            body.innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-50 to-teal-50 border border-indigo-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase text-indigo-700">Nilai Sementara</div>
+                        <div class="text-3xl font-extrabold text-slate-900">${score100} <span class="text-sm font-bold text-slate-500">/ 100</span></div>
+                        <div class="text-xs text-slate-600 mt-0.5">${totalCorrect} benar dari ${totalAnswered} soal terjawab (total 30 soal).</div>
+                    </div>
+                    <div class="text-3xl">${score100 >= 80 ? '🏆' : score100 >= 60 ? '🌟' : '💪'}</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${catCardsHtml}</div>
+                <div class="space-y-2">
+                    <div class="font-extrabold text-slate-800 text-xs uppercase tracking-wider">Rincian 30 Soal (Klik untuk menuju soal)</div>
+                    <div class="space-y-1.5 max-h-60 overflow-y-auto custom-scroll pr-1">${listHtml}</div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            renderMathSafe(modal);
+        }
+
+        function closeSummaryModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        /**
+         * Menampilkan banner pemberitahuan (misalnya pemulihan sesi atau status jaringan).
+         */
+        function showInfoBanner(message, variant = 'info') {
+            const banner = document.getElementById('info-banner');
+            const inner = document.getElementById('info-banner-inner');
+            const text = document.getElementById('info-banner-text');
+
+            text.textContent = message;
+            if (variant === 'offline') {
+                inner.className = 'rounded-2xl px-4 py-3 text-xs md:text-sm font-semibold flex items-center justify-between gap-3 border bg-amber-50 border-amber-300 text-amber-950';
+            } else {
+                inner.className = 'rounded-2xl px-4 py-3 text-xs md:text-sm font-semibold flex items-center justify-between gap-3 border bg-indigo-50 border-indigo-200 text-indigo-950';
+            }
+            banner.classList.remove('hidden');
+        }
+
+        function dismissInfoBanner() {
+            document.getElementById('info-banner').classList.add('hidden');
+        }
+
+        /**
+         * Memperbarui indikator status koneksi jaringan.
+         */
+        function updateConnectionBadge() {
+            const isOnline = navigator.onLine;
+            const badge = document.getElementById('conn-badge');
+            const text = document.getElementById('conn-text');
+            if (isOnline) {
+                badge.className = 'inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 px-3 py-1.5 rounded-full font-bold';
+                text.textContent = 'Online';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 bg-amber-400/25 border border-amber-300/60 text-amber-100 px-3 py-1.5 rounded-full font-bold';
+                text.textContent = 'Offline (Aman)';
+                showInfoBanner('Jaringan terputus. Tidak perlu khawatir — semua jawaban tetap tersimpan otomatis di browser dan kuis tetap bisa dikerjakan!', 'offline');
+            }
+        }
+
+        /**
+         * Merender ekspresi matematika dengan KaTeX secara aman.
+         */
+        function renderMathSafe(target = document.body) {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(target, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // Listener jaringan & penyimpanan sebelum halaman ditinggalkan/direload
+        window.addEventListener('online', () => {
+            updateConnectionBadge();
+            saveStateToStorage('Tersimpan otomatis');
+        });
+        window.addEventListener('offline', () => {
+            updateConnectionBadge();
+            saveStateToStorage('Tersimpan lokal');
+        });
+        window.addEventListener('beforeunload', () => {
+            saveStateToStorage('Tersimpan otomatis');
+        });
+
+        // Inisialisasi aplikasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            const restored = loadStateFromStorage();
+            if (!restored) {
+                state.questions = buildQuizQuestions();
+                state.answers = {};
+                state.currentIndex = 0;
+                state.filter = 'all';
+                saveStateToStorage('Siap dikerjakan');
+            } else {
+                const answeredCount = Object.keys(state.answers).length;
+                if (answeredCount > 0) {
+                    showInfoBanner(`Progres sebelumnya (${answeredCount} dari 30 soal terjawab) berhasil dipulihkan secara otomatis.`, 'info');
+                }
+            }
+
+            setFilter(state.filter);
+            updateStats();
+            renderCurrentQuestion();
+            updateConnectionBadge();
+            renderMathSafe();
+        });
+    </script>
+</body>
+</html>
